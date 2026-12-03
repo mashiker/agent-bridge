@@ -29,8 +29,8 @@ import sys
 HOST_NAME = "com.agentbridge.host"
 # Unpacked / developer build: the "key" in extension/manifest.json pins this id.
 DEV_EXT_ID = "pmgcomgilkgmiofkfklngddfbilacklk"
-# Chrome Web Store build: the store assigns its own id (filled in once known).
-STORE_EXT_IDS = []
+# Chrome Web Store build (item created 2026-12-03; the store assigns its own id).
+STORE_EXT_IDS = ["loaebojancfckbpbmobnbigemncfnlgo"]
 REG_PATHS = [
     r"Software\Google\Chrome\NativeMessagingHosts",
     r"Software\Microsoft\Edge\NativeMessagingHosts",

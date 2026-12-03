@@ -608,7 +608,10 @@ def group_installer():
         with contextlib.redirect_stdout(io.StringIO()):
             run()
         dev = f"chrome-extension://{mod.DEV_EXT_ID}/"
-        check("installer: fresh install writes host, run.bat, manifest and config", os.path.exists(os.path.join(app, "agentbridge_host.py")) and os.path.exists(bat) and os.path.exists(os.path.join(app, "config.json")) and origins()[0] == dev, origins())
+        # the developer build and every known Chrome Web Store build, in that order
+        known = [dev] + [f"chrome-extension://{i}/" for i in mod.STORE_EXT_IDS]
+        check("installer: fresh install writes host, run.bat, manifest and config", os.path.exists(os.path.join(app, "agentbridge_host.py")) and os.path.exists(bat) and os.path.exists(os.path.join(app, "config.json")) and origins() == known, origins())
+        check("installer: the Chrome Web Store build is allowed without --extension-id", len(mod.STORE_EXT_IDS) >= 1 and all(mod.ID_RE.match(i) for i in mod.STORE_EXT_IDS), mod.STORE_EXT_IDS)
         check("installer: registry entries point at the manifest (fake registry)", len(fake.writes) == 4 and all(v == man for _, v in fake.writes), fake.writes)
         with open(bat, "w", encoding="utf-8") as f:
             f.write('@echo off\r\n"C:\\pinned\\pythonw.exe" "x"\r\n')
@@ -616,13 +619,13 @@ def group_installer():
         with contextlib.redirect_stdout(io.StringIO()):
             run("--extension-id", store)
         check("installer: an existing run.bat is kept (a pinned Python stays pinned)", "C:\\pinned\\pythonw.exe" in open(bat, encoding="utf-8").read())
-        check("installer: --extension-id adds an allowed origin next to the dev id", origins() == [dev, f"chrome-extension://{store}/"], origins())
+        check("installer: --extension-id adds an allowed origin next to the known ids", origins() == known + [f"chrome-extension://{store}/"], origins())
         other = "ponmlkjihgfedcbaponmlkjihgfedcba"
         os.remove(os.path.join(app, "agentbridge_host.py"))
         writes_before = len(fake.writes)
         with contextlib.redirect_stdout(io.StringIO()):
             run("--origins-only", "--extension-id", other)
-        check("installer: --origins-only keeps earlier ids and touches nothing else", origins() == [dev, f"chrome-extension://{store}/", f"chrome-extension://{other}/"] and not os.path.exists(os.path.join(app, "agentbridge_host.py")) and len(fake.writes) == writes_before, origins())
+        check("installer: --origins-only keeps earlier ids and touches nothing else", origins() == known + [f"chrome-extension://{store}/", f"chrome-extension://{other}/"] and not os.path.exists(os.path.join(app, "agentbridge_host.py")) and len(fake.writes) == writes_before, origins())
         with contextlib.redirect_stdout(io.StringIO()):
             run("--rewrite-runner")
         check("installer: --rewrite-runner recreates run.bat with this Python", "C:\\pinned" not in open(bat, encoding="utf-8").read())

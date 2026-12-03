@@ -25,7 +25,7 @@ Chrome extension (Manifest V3, Chrome 116+) · no server, no account, no analyti
 
 ### 1. The extension
 
-From the Chrome Web Store (link follows once the listing is published), or from source: `chrome://extensions` → Developer mode → **Load unpacked** → the `extension/` folder.
+From the Chrome Web Store (coming soon at <https://chromewebstore.google.com/detail/loaebojancfckbpbmobnbigemncfnlgo>), or from source: `chrome://extensions` → Developer mode → **Load unpacked** → the `extension/` folder.
 
 ### 2. Side panel chat
 
@@ -38,11 +38,11 @@ The local API needs a small companion program (a native messaging host) on your 
 ```bash
 git clone https://github.com/mashiker/agent-bridge
 cd agent-bridge
-python host/install_host.py                     # extension loaded unpacked from extension/
-python host/install_host.py --extension-id <ID> # extension installed from the Chrome Web Store
+python host/install_host.py                     # the Chrome Web Store build and the unpacked build
+python host/install_host.py --extension-id <ID> # any other build of the extension as well
 ```
 
-`<ID>` is the extension id shown at `chrome://extensions` (Developer mode on) or at the end of the store URL.
+The installer allows the Chrome Web Store build (`loaebojancfckbpbmobnbigemncfnlgo`) and the unpacked build from `extension/` (`pmgcomgilkgmiofkfklngddfbilacklk`). For another build, pass its id as shown at `chrome://extensions` with Developer mode on.
 
 The installer copies the host to `%LOCALAPPDATA%\AgentBridge\`, writes `run.bat` and `config.json`, and registers `com.agentbridge.host` for Chrome, Edge, Chromium and Brave under `HKCU`. Open the side panel once: the dot next to the title turns green and the API listens on `127.0.0.1:8765`. Programs authenticate with the token in `%LOCALAPPDATA%\AgentBridge\token.txt`.
 
