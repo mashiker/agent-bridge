@@ -54,8 +54,11 @@ try {
   const userActive = tabs0.filter((t) => t.active && !t.agentSession).map((t) => `${t.windowId}:${t.tabId}`);
   const agentActive0 = tabs0.filter((t) => t.active && t.agentSession).map((t) => `${t.windowId}:${t.tabId}`);
 
-  // windows that hold agent tabs right now: our sessions must join one of them
-  const agentWins = new Set(tabs0.filter((t) => t.agentSession).map((t) => t.windowId));
+  // agent windows = windows holding ONLY agent tabs (the extension's own rule: a
+  // window with any tab of the user's is the user's, and new sessions stay out of it)
+  const byWin = new Map();
+  for (const t of tabs0) byWin.set(t.windowId, [...(byWin.get(t.windowId) || []), t]);
+  const agentWins = new Set([...byWin].filter(([, ts]) => ts.every((t) => t.agentSession)).map(([w]) => w));
   const ta = await val("new_tab", { url: srv.url("/raf"), background: true });
   // no agent window was open, so that call had to open one on the user's screen:
   // get it out of their way at once (a minimized agent window works all the same)
