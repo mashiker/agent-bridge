@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Agent Bridge",
+  "version": "0.3.1",
+  "description": "Let AI agents use your browser: side-panel chat with any OpenAI-compatible model, plus a local API for your own agents and scripts.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvQPR3uLzxrfuekH247k4iQPgSnFebsfENJ39FLKnQDycHoDtqy3NBv1J0Si+EPXQYGQgc9udPvtEZFPjuUnXxVp6Nr6cZi5uU/FlxfILMbv75ecPiWDIurnga7uMvQP50MZl1ykFdxL2QHSJ/D9Cz/YXjAu6Gi5N2+C+i/fIAxqDlzRIIx/rn+59F0+ONYeyLy1bzWbITNxB5vdMLX1xRgYCXbddqQkDMclz52NCqgFmShP3VD5WsccFfdJLA7o7jybIaVTcSo2QsBFbIzxXY8h9x/fvc8jD++nJvs2M9qlGpdNTJSW1NldGhZI1HyV67DFrfdu7Nzfp52Mfdiy46wIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Agent Bridge",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "storage",
+    "debugger",
+    "downloads",
+    "alarms",
+    "nativeMessaging"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self' http: https:;"
+  },
+  "commands": {
+    "open-side-panel": {
+      "description": "Open Agent Bridge side panel",
+      "suggested_key": {
+        "default": "Ctrl+Shift+U"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Bridge</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">◱</span>
+      <span class="title">Agent Bridge</span>
+      <span id="bridgeDot" class="dot" title="Native bridge"></span>
+    </div>
+    <div class="header-actions">
+      <button id="btnClear" title="Clear conversation">⟲</button>
+      <button id="btnGear" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <section id="settings" class="settings hidden">
+    <label>Backend endpoint (OpenAI-compatible)
+      <input id="inBase" type="text" placeholder="http://127.0.0.1:11434/v1" spellcheck="false" />
+    </label>
+    <p class="muted small privacy-note">Your messages and the page content the agent reads (text, screenshots) go only to this endpoint. Agent Bridge has no server of its own.</p>
+    <div class="presets">
+      <button data-base="http://127.0.0.1:20128/v1">9Router</button>
+      <button data-base="http://127.0.0.1:11434/v1">Ollama</button>
+      <button data-base="http://127.0.0.1:1234/v1">LM Studio</button>
+      <button data-base="https://api.openai.com/v1">OpenAI</button>
+      <button data-base="https://openrouter.ai/api/v1">OpenRouter</button>
+    </div>
+    <label>API key (optional for local)
+      <input id="inKey" type="password" placeholder="sk-... (leave empty for local routers)" spellcheck="false" />
+    </label>
+    <label>Model
+      <div class="row">
+        <input id="inModel" type="text" list="modelOptions" placeholder="model id (↻ lists the endpoint's models)" spellcheck="false" />
+        <button id="btnModels" title="Fetch model list">↻</button>
+      </div>
+      <datalist id="modelOptions"></datalist>
+    </label>
+    <label>Max agent steps
+      <input id="inSteps" type="number" min="1" max="40" value="12" />
+    </label>
+    <label>System prompt
+      <textarea id="inSystem" rows="6" spellcheck="false"></textarea>
+    </label>
+    <label>External agents (HTTP API) work in
+      <select id="inWindowMode">
+        <option value="separate">their own browser window (tab group)</option>
+        <option value="same">a tab group in the current window</option>
+      </select>
+    </label>
+    <label>Agent tabs in the background
+      <select id="inAwake">
+        <option value="on">stay awake: render and take input without coming to the front</option>
+        <option value="off">sleep like normal background tabs (pre-0.3 behaviour)</option>
+      </select>
+    </label>
+    <div class="row spread">
+      <button id="btnTest" class="secondary">Test connection</button>
+      <span id="testResult" class="muted"></span>
+    </div>
+    <div id="bridgeInfo" class="muted small"></div>
+  </section>
+
+  <main id="chat">
+    <div id="messages"></div>
+    <div id="empty" class="empty">
+      <div class="empty-logo">◱</div>
+      <p>Universal browser agent.</p>
+      <p class="muted small">Connects to any OpenAI-compatible endpoint.<br />Tools: navigate · snapshot · click · fill · screenshot · eval…</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="composer">
+      <textarea id="input" rows="2" placeholder="Ask the agent to do something in this browser…"></textarea>
+      <button id="btnSend" class="primary" title="Send">➤</button>
+      <button id="btnStop" class="danger hidden" title="Stop">■</button>
+    </div>
+    <div id="statusBar" class="muted small"></div>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

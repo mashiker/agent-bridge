@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+dist/
+test/profile*/
+test/.tmp/
+test/output_images/
+# the private key that pins the developer build's extension id never belongs here
+*.pem
+key.b64

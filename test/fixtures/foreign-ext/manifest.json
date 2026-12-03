@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "AB Test Foreign Overlay",
+  "version": "1.0.0",
+  "description": "Test fixture: injects its own chrome-extension:// iframe into pages when a field gets focus (like a password manager's inline menu).",
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }],
+  "web_accessible_resources": [{ "resources": ["menu.html"], "matches": ["<all_urls>"] }]
+}
